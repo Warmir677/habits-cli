@@ -1,12 +1,13 @@
 """Проверки интеграции."""
 import json
+import logging
 from contextlib import chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from src.habits import Pipeline
-from src.habits.cli import main
+from main import main
 
 
 class IntegrationTests(TestCase):
@@ -17,6 +18,12 @@ class IntegrationTests(TestCase):
         self.enterContext(chdir(self.enterContext(TemporaryDirectory())))
         Path("in").write_text(text, encoding="utf-8")
         self.args = "--input in --output out --date 2026-12-20 --mode".split()
+
+    def tearDown(self):
+        logger = logging.getLogger("habits")
+        for handler in logger.handlers[:]:
+            logger.removeHandler(handler)
+            handler.close()
 
     def invoke(self, command):
         """Запустить команду и прочитать результат."""
