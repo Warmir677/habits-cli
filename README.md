@@ -6,7 +6,14 @@
 
 ## Быстрый старт
 
-Распакуйте архив, откройте терминал в habits-cli. Нужен Python 3.11 или новее. Для самого трекера достаточно стандартной библиотеки. В Windows вместо python можно использовать py.
+[Репозиторий проекта](https://github.com/Warmir677/habits-cli)
+
+```sh
+git clone https://github.com/Warmir677/habits-cli.git
+cd habits-cli
+```
+
+Если вы получили ZIP, распакуйте его и откройте терминал в habits-cli. Нужен Python 3.11 или новее. Для самого трекера достаточно стандартной библиотеки. В Windows вместо python можно использовать py.
 
 ```sh
 python main.py --help
@@ -57,4 +64,4 @@ python benchmark.py
 git log --oneline --graph --all
 ```
 
-Для измерения покрытия нужен coverage. Порог 70% задан в .coveragerc. Локальная история проекта находится в .git. Публичной ссылки нет.
+Для измерения покрытия нужен coverage. Порог 70% задан в .coveragerc. Историю разработки и слияния веток feature/core и feature/cli показывает последняя команда.
