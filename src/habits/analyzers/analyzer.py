@@ -31,7 +31,8 @@ class Tracker:
                 raise ValueError("Цель должна быть целым числом от 1 до 7")
             if not isinstance(days, list):
                 raise ValueError("Нужен список дат")
-            self._items[name.casefold()] = (name, goal, set(map(parse_day, days)))
+            self._items[name.casefold()] = (name, goal,
+                                           frozenset(map(parse_day, days)))
 
     @classmethod
     def from_json(cls, text):
@@ -51,7 +52,7 @@ class Tracker:
 
     def __iter__(self):
         for name, goal, days in self._items.values():
-            yield name, goal, frozenset(days)
+            yield name, goal, days
 
     def mark(self, name, day):
         """Добавить отметку. Повтор возвращает False."""
@@ -60,7 +61,7 @@ class Tracker:
             raise ValueError(f"Привычка не найдена: {name}")
         if day in item[2]:
             return False
-        item[2].add(day)
+        self._items[item[0].casefold()] = (item[0], item[1], item[2] | {day})
         return True
 
     def export(self):

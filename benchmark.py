@@ -11,7 +11,7 @@ from src.habits.cli import arguments, process
 
 def benchmark():
     """Проверить эквивалентность и измерить медианное время."""
-    logging.disable(logging.INFO)
+    logging.disable(logging.WARNING)
     end = date(2026, 12, 20)
     start = end - timedelta(days=6)
     days = [str(end - timedelta(days=i)) for i in range(365)]
@@ -39,7 +39,7 @@ def benchmark():
     profiler = cProfile.Profile()
     for _ in range(100):
         profiler.runcall(tasks["stats"])
-    pstats.Stats(profiler).strip_dirs().sort_stats("cumulative").print_stats(5)
+    pstats.Stats(profiler).strip_dirs().sort_stats("time").print_stats(5)
 
 
 if __name__ == "__main__":
