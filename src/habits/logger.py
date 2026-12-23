@@ -16,5 +16,6 @@ def setup_logging(verbose=False):
     logger.addHandler(logging.StreamHandler())
     LOG.parent.mkdir(exist_ok=True)
     file = logging.FileHandler(LOG, mode="a", encoding="utf-8")
-    file.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    file.setFormatter(logging.Formatter(
+        "%(asctime)s %(levelname)s %(message)s"))
     logger.addHandler(file)

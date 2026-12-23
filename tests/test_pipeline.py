@@ -37,7 +37,8 @@ class IntegrationTests(TestCase):
 
     def test_stats(self):
         self.assertEqual(self.invoke("stats --verbose")[1]["left"], 1)
-        self.assertIn("DEBUG", Path("data/app.log").read_text(encoding="utf-8"))
+        self.assertIn("DEBUG",
+                      Path("data/app.log").read_text(encoding="utf-8"))
 
     def test_summary(self):
         self.assertEqual(self.invoke("summary")["share"], 33.3)

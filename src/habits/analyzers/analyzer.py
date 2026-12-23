@@ -6,7 +6,8 @@ from pathlib import Path
 
 def parse_day(value):
     """Проверить дату и строгое написание YYYY-MM-DD."""
-    if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+    if (not isinstance(value, str) or
+            date.fromisoformat(value).isoformat() != value):
         raise ValueError("Ожидается дата ГГГГ-ММ-ДД")
     return date.fromisoformat(value)
 
@@ -31,8 +32,8 @@ class Tracker:
                 raise ValueError("Цель должна быть целым числом от 1 до 7")
             if not isinstance(days, list):
                 raise ValueError("Нужен список дат")
-            self._items[name.casefold()] = (name, goal,
-                                           frozenset(map(parse_day, days)))
+            self._items[name.casefold()] = (
+                name, goal, frozenset(map(parse_day, days)))
 
     @classmethod
     def from_json(cls, text):

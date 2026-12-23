@@ -14,7 +14,8 @@ class FactoryTests(TestCase):
     def test_dates(self):
         days = {date(2026, 1, i) for i in [1, 2, 8, 9]}
         row = weekly(date(2026, 1, 8))([("А", 1, days)])[0]
-        self.assertEqual((row["done"], row["percent"], row["left"]), (2, 100, 0))
+        self.assertEqual((row["done"], row["percent"], row["left"]),
+                         (2, 100, 0))
 
     def test_status(self):
         rows = [{"left": 0}, {"left": 1}]

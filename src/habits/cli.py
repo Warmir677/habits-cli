@@ -18,9 +18,10 @@ def arguments(argv):
     """Разобрать параметры командной строки."""
     p = argparse.ArgumentParser(description="Трекер привычек за семь дней")
     p.add_argument("--input", type=Path, required=True, help="Дневник JSON")
-    p.add_argument("--output", type=Path, required=True, help="Новый файл JSON")
-    p.add_argument("--mode", required=True, choices=["mark", "stats", "summary"],
-                   help="Отметить день, показать цели или итог")
+    p.add_argument("--output", type=Path, required=True, help="Выходной JSON")
+    p.add_argument("--mode", required=True,
+                   choices=["mark", "stats", "summary"],
+                   help="Отметка, цели или итог")
     p.add_argument("--date", type=parse_day, default=date.today(),
                    help="Дата отметки или конец периода (ГГГГ-ММ-ДД)")
     p.add_argument("--name", default="", help="Название или часть для поиска")
