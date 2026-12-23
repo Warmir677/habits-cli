@@ -1,0 +1,4 @@
+[run]
+source = src/habits,main
+[report]
+fail_under = 70
